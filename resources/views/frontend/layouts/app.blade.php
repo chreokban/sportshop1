@@ -342,25 +342,41 @@
                         </button>
 
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2"
-                            style="border-radius:12px; min-width:220px;">
+    style="border-radius:12px; min-width:220px;">
+    {{-- Admin Dashboard --}}
+    @if(Auth::user()->role === 'admin')
 
-                            @if(Auth::user()->role === 'admin')
-                                <li>
-                                    <a class="dropdown-item text-warning"
-                                       href="{{ url('/admin/dashboard') }}">
-                                        <i class="bi bi-speedometer2 me-2"></i>
-                                        Admin Dashboard
-                                    </a>
-                                </li>
-                            @endif
+        <li>
+            <a class="dropdown-item text-warning"
+               href="{{ url('/admin/dashboard') }}">
 
-                            <li>
-                                <a class="dropdown-item"
-                                   href="{{ url('/orders') }}">
-                                    <i class="bi bi-bag me-2"></i>
-                                    My Orders
-                                </a>
-                            </li>
+                <i class="bi bi-speedometer2 me-2"></i>
+                Admin Dashboard
+
+            </a>
+        </li>
+
+    @endif
+    {{-- Profile --}}
+    <li>
+        <a class="dropdown-item"
+           href="{{ url('/profile') }}">
+
+            <i class="bi bi-person-circle me-2"></i>
+            My Profile
+
+        </a>
+    </li>
+    {{-- Orders --}}
+    <li>
+        <a class="dropdown-item"
+           href="{{ url('/orders') }}">
+
+            <i class="bi bi-bag me-2"></i>
+            My Orders
+
+        </a>
+    </li>
 
                             <li><hr class="dropdown-divider"></li>
 
